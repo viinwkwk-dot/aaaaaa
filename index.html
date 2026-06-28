@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hacker Panel</title>
+    <style>
+        body { font-family: monospace; background: #111; color: #0f0; padding: 20px; }
+        .dashboard { border: 2px solid #0f0; padding: 20px; max-width: 500px; margin: auto; }
+        button { padding: 10px; background: #000; color: #0f0; border: 1px solid #0f0; cursor: pointer; margin: 5px; font-family: inherit; }
+        button:hover { background: #0f0; color: black; }
+        #logs p { border-bottom: 1px dotted #333; margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1>REMOTE CONTROLLER</h1>
+        
+        <p>Silakan pastikan teman membuka virus.html di laptop mereka.</p>
+
+        <div>
+            <button onclick="actionLock()">KUNCI SERVER (Biasakan)</button>
+            <button onclick="actionUnlock()">Buka Server</button>
+        </div>
+
+        <div id="logs"></div>
+    </div>
+
+    <!-- Firebase JS -->
+    <script src="https://www.gstatic.com/firebasejs/6.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/6.6.1/firebase-database.js"></script>
+
+    <script>
+        // === MAsUKKAN KONFIGURASI FIREBASE ANDA DI SINI ===
+        const firebaseConfig = {
+          apiKey: "AIzaSyAZ5VwOIWJLtf6eYeJJM6iR0V4eOUKRVEA",
+          authDomain: "alvin-91c15.firebaseapp.com",
+          databaseURL: "https://alvin-91c15-default-rtdb.asia-southeast1.firebasedatabase.app",
+          projectId: "alvin-91c15",
+          storageBucket: "alvin-91c15.firebasestorage.app",
+          messagingSenderId: "895524161698",
+          appId: "1:895524161698:web:8d349c754639c48206affb"
+        };
+        // ================================================
+
+        // Pastikan ini harus SAMA persis dengan file virus.html
+        const DB_PATH = '/my_cyber_task_lock';
+        const db = firebase.database();
+
+        function log(msg) {
+            document.getElementById('logs').innerHTML = `<p>> ${new Date().toLocaleTimeString()}: ${msg}</p>` + document.getElementById('logs').innerHTML;
+        }
+
+        function actionLock() {
+            db.ref(DB_PATH).set(true); // Kirim True ke database
+            log("Command LOCK dikirim ke Firebase.");
+        }
+
+        function actionUnlock() {
+            db.ref(DB_PATH).set(false); // Kirim False ke database
+            log("Command UNLOCK dikirim ke Firebase.");
+        }
+        
+        console.log("Panel Hack: Ready.");
+    </script>
+</body>
+</html>
